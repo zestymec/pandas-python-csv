@@ -13,6 +13,7 @@ env/
 # Environment variables & Secrets
 .env
 .env.*
+!.env.example
 
 # Requests cache & SQLite database files
 *.sqlite
@@ -26,7 +27,7 @@ env/
 
 # Logs & temporary files
 *.log
-# Chrome / Selenium profile folder (apne exact folder ka naam likhein)
-gym_automatic_exercise_*/
-**/Default/
-*Chrome*
+
+# Chrome / Selenium profile folder
+chrome_profile/
+**/chrome_profile/
