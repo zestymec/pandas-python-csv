@@ -1,0 +1,3 @@
+print("internet speed")
+
+

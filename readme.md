@@ -400,5 +400,11 @@ day 48 finished
 
 day 49 automating you exercise routine at gym 
 
+day 50 a auto tinder swipping app
+
+
+day 51 internet spped x complaint bot 
+374 video
+
 
 
