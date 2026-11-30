@@ -1,16 +1,16 @@
 <div align="center">
 
-# Python Portfolio: Data, APIs, Automation and Desktop Apps
+# Python Learning Portfolio
 
-### A hands-on collection of Python projects covering pandas, CSV processing, REST APIs, Tkinter GUIs, automation, JSON storage and third-party integrations.
+### Practical Python projects in Pandas, CSV data analysis, web scraping, APIs, Tkinter, Selenium, and automation.
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![Tkinter](https://img.shields.io/badge/Tkinter-Desktop%20GUI-FF6F00?style=for-the-badge)](https://docs.python.org/3/library/tkinter.html)
-[![REST APIs](https://img.shields.io/badge/REST-API%20Integration-009688?style=for-the-badge)](https://restfulapi.net/)
-[![Learning](https://img.shields.io/badge/Status-Active%20Learning-e7305b?style=for-the-badge)](https://github.com/zestymec/pandas-python-csv)
+[![Beautiful Soup](https://img.shields.io/badge/Beautiful%20Soup-Web%20Scraping-4B8BBE?style=for-the-badge)](https://www.crummy.com/software/BeautifulSoup/)
+[![Tkinter](https://img.shields.io/badge/Tkinter-Desktop%20Apps-FF6F00?style=for-the-badge)](https://docs.python.org/3/library/tkinter.html)
+[![Learning](https://img.shields.io/badge/Status-Actively%20Learning-e7305b?style=for-the-badge)](https://github.com/zestymec/pandas-python-csv)
 
-[Projects](#featured-projects) • [Skills](#skills-demonstrated) • [Getting Started](#getting-started) • [Repository Structure](#repository-structure) • [Security](#security-notes)
+[Featured Projects](#featured-projects) · [Project Index](#project-index) · [Skills](#skills-and-technologies) · [Getting Started](#getting-started) · [Learning Progress](#learning-progress)
 
 </div>
 
@@ -18,393 +18,252 @@
 
 ## About This Repository
 
-This repository is a practical Python learning portfolio built while progressing through applied programming projects. It demonstrates how Python can be used for data analysis, desktop application development, file management, API integration, email automation, cloud-style scheduled workflows and secure configuration handling.
+This repository is my hands-on **Python learning portfolio**. I use it to practise Python through real projects rather than repeat web-development fundamentals. My focus is on Python-specific skills: **Pandas and CSV data analysis, web scraping with Beautiful Soup, browser automation with Selenium, REST APIs, desktop apps, and workflow automation**.
 
-The project collection emphasizes:
+The projects range from small exercises to larger applications that combine multiple concepts. The code and project structure reflect an ongoing learning journey, so some examples are experiments and may need individual setup.
 
-- Writing clear, reusable Python functions
-- Reading and filtering CSV data with Pandas
-- Building desktop interfaces with Tkinter and Turtle
-- Handling exceptions and invalid input
-- Working with JSON, TXT and CSV files
-- Consuming REST APIs and processing HTTP responses
-- Managing API keys and credentials with environment variables
-- Sending automated email notifications
-- Applying authentication, POST, PUT and DELETE concepts
-- Building terminal and GUI applications from requirements
+### What you'll find here
 
----
+- **Python and Pandas:** dataframes, filtering, CSV files, and data transformation
+- **Web scraping:** HTML parsing with Beautiful Soup, `html.parser`, and `lxml`
+- **Browser automation:** Selenium and browser interaction
+- **APIs and integrations:** HTTP requests, JSON, authentication, and third-party services
+- **Automation:** email alerts, scheduled checks, and data-driven workflows
+- **Python applications:** Tkinter interfaces, Turtle graphics, and object-oriented code
+- **Practical projects:** price tracking, flight deals, quizzes, habit tracking, and more
 
 ## Featured Projects
 
-### Password Manager
+| Project | What it does | Python concepts |
+|:--|:--|:--|
+| [Amazon Price Tracker](Automated-Amazon/) | Price-tracking project with environment-variable configuration | Web automation, configuration |
+| [100 Movies Web Scraper](scraping-100-mvies/) | Parses a movie website and saves a top-100 movie list | Beautiful Soup, HTML parsing, file I/O |
+| [Selenium Browser Automation](selenium_webdriver/) | Experiments with browser control and interacting with web pages | Selenium, automation |
+| [Pandas Data Analysis](main_foolder/) | Explores weather and squirrel census CSV datasets | Pandas, DataFrames, CSV |
+| [Password Manager](password-manager/) | Tkinter credential manager with password generation and local JSON storage | Tkinter, JSON, validation |
+| [Flight Deal Finder](flight_deal_finder/) | Checks flight prices and notifies subscribers about deals | APIs, Google Sheets, email |
+| [U.S. States Quiz](us_states_game/) | Interactive map quiz that records states to learn | Turtle, Pandas, CSV |
+| [Stock News Monitor](stock-News-Monitoring-Project/) | Checks stock changes and emails related news | REST APIs, SMTP, environment variables |
 
-[![Project](https://img.shields.io/badge/Project-Password%20Manager-305291?style=flat-square)](password-manager/)
-
-A desktop credential manager built with Python, Tkinter and JSON. It includes password generation, clipboard support, credential search, visibility controls, input validation and a custom dark-themed interface.
-
-- Generates strong 16-character passwords using Python's `secrets` module
-- Saves and searches website credentials in a local JSON file
-- Uses Tkinter/ttk widgets and native confirmation dialogs
-- Resolves file paths relative to the application
-- Handles missing files and malformed JSON gracefully
-
-**Technologies:** Python, Tkinter, ttk, JSON, `secrets`, exception handling
-
-### U.S. States Quiz
-
-[![Project](https://img.shields.io/badge/Project-U.S.%20States%20Game-3776AB?style=flat-square)](us_states_game/)
-
-A Turtle-based geography game that places correctly guessed states on a map and exports missed states to a CSV file.
-
-**Technologies:** Python, Turtle, Pandas, CSV
-
-### Stock News Monitoring
-
-[![Project](https://img.shields.io/badge/Project-Stock%20News%20Monitoring-009688?style=flat-square)](stock-News-Monitoring-Project/)
-
-Monitors stock-price changes through Alpha Vantage, retrieves relevant articles from NewsAPI and sends an email summary when the configured market-change threshold is met.
-
-**Technologies:** Python, REST APIs, HTTP requests, SMTP, environment variables
-
-### Automated Birthday Wisher
-
-[![Project](https://img.shields.io/badge/Project-Birthday%20Wisher-e7305b?style=flat-square)](Auto-bd-wisher/)
-
-Compares birthday records with the current date and sends a personalized email using locally stored templates and CSV data.
-
-**Technologies:** Python, Pandas, SMTP, datetime, CSV, email templates
-
-### Quizzler App
-
-[![Project](https://img.shields.io/badge/Project-Quizzler-375362?style=flat-square)](quizzler-app/)
-
-A class-based Tkinter trivia application that retrieves questions from an API and presents a scored, interactive quiz.
-
-**Technologies:** Python, Tkinter, REST API, OOP, type hints, HTML entity handling
-
----
+> **Learning project:** These repositories are for practice and demonstration. Review each project's setup and limitations before using it with real accounts, data, or services.
 
 ## Project Index
 
-| Project | Description | Core Concepts |
+### Data Analysis and Python Fundamentals
+
+| Project | Description | Topics |
 |:--|:--|:--|
-| [Password Manager](password-manager/) | Generate, copy, save and search credentials in a desktop interface | Tkinter, JSON, `secrets`, validation |
-| [U.S. States Game](us_states_game/) | Guess U.S. states and place them on a Turtle map | Turtle, Pandas, CSV |
-| [NATO Alphabet](NATO_Alphabet_project/) | Convert words into their NATO phonetic alphabet | Pandas, dictionary comprehension |
-| [Pomodoro Timer](pomodoro_app/) | Desktop focus timer with an image-based interface | Tkinter, Canvas, event-driven UI |
-| [Miles to Kilometers](day_27/miles_to_km_converter.py) | Convert miles to kilometers in a Tkinter GUI | Tkinter, widgets, `grid()` |
-| [Kanye Quote App](kanye-quotes-end/) | Display random quotes returned by a public API | REST API, Tkinter |
-| [Trivia Quiz](quizzler-app/) | Quiz application using the Open Trivia API | Tkinter, OOP, API requests |
-| [Weather Alert](sms-sender/) | Check forecast conditions and send an email alert | OpenWeather API, SMTP, dotenv |
-| [Stock News Monitor](stock-News-Monitoring-Project/) | Monitor stock movement and email relevant news | Alpha Vantage, NewsAPI, SMTP |
-| [Birthday Wisher](Auto-bd-wisher/) | Automate date-based birthday emails | datetime, CSV, Pandas, SMTP |
-| [Habit Tracker](Habit-tracker/) | Practice creating and updating pixels through Pixela | HTTP POST, REST authentication |
-| [Japanese Flash Cards](capstone_projet/) | Learn vocabulary using a Tkinter flash-card interface | Tkinter, Pandas, CSV |
-| [ISS Overhead](Solution+-+issoverhead-end/) | Detect ISS visibility and nighttime conditions | REST APIs, SMTP, scheduling |
-| [Sunrise/Sunset API](day-33/) | Retrieve and process sunrise and sunset data | API parameters, JSON, datetime |
-| [Flight Deal Finder](flight_deal_finder/) | Track destination prices and email every registered subscriber when a deal is found | Google Sheets, SerpAPI, SMTP, dotenv |
-| [Workout Tracking](work-Tracking/) | Send exercise data to a Google Sheet through Sheety | REST APIs, environment variables, datetime |
-| [Pandas Practice](main_foolder/) | Explore weather and squirrel census datasets | Pandas, filtering, statistics |
+| [Pandas Practice](main_foolder/) | Work with weather and squirrel census data | Pandas, filtering, statistics, CSV |
+| [Day 26 Exercises](day_26/) | Practise dictionaries, comprehensions, and DataFrame basics | Python fundamentals, Pandas |
+| [NATO Alphabet](NATO_Alphabet_project/) | Convert a word into its NATO phonetic alphabet spelling | CSV, dictionaries, comprehensions |
+| [Day 30 Exercises](day_30/) | Practise file handling and exception handling | Files, exceptions |
 
----
+### Web Scraping and Browser Automation
 
-## Skills Demonstrated
+| Project | Description | Topics |
+|:--|:--|:--|
+| [Beautiful Soup Practice](bs4-start/) | Learn HTML parsing and selecting elements from a page | Beautiful Soup, `html.parser`, `lxml` |
+| [100 Movies Scraper](scraping-100-mvies/) | Scrape a movie list and write results to a text file | Beautiful Soup, HTML parsing, file I/O |
+| [Amazon Price Tracker](Automated-Amazon/) | Practise an automated Amazon price-tracking workflow | Python automation, environment variables |
+| [Selenium WebDriver](selenium_webdriver/) | Browser automation exercises and interactive page examples | Selenium, browser interaction |
 
-### Python Fundamentals
+### Desktop Applications and Games
 
-- Variables, control flow and functions
-- List and dictionary comprehensions
-- Object-oriented programming
-- File and exception handling
-- Type hints and class-based application structure
-- Unit conversion and date/time calculations
+| Project | Description | Topics |
+|:--|:--|:--|
+| [Password Manager](password-manager/) | Generate and manage locally stored credentials in a GUI | Tkinter, JSON, `secrets` |
+| [Pomodoro Timer](pomodoro_app/) | Desktop focus timer | Tkinter, Canvas, event-driven programming |
+| [Quizzler](quizzler-app/) | GUI trivia quiz with questions from an API | Tkinter, OOP, APIs |
+| [Japanese Flash Cards](capstone_projet/) | Vocabulary flash cards with progress saved to CSV | Tkinter, Pandas, CSV |
+| [Kanye Quotes](kanye-quotes-end/) | Displays a random quote retrieved from an API | Tkinter, HTTP requests |
+| [U.S. States Game](us_states_game/) | Guess and place states on a map | Turtle, Pandas, CSV |
+| [Miles to Kilometers](day_27/miles_to_km_converter.py) | Convert miles to kilometers in a small GUI | Tkinter, input handling |
 
-### Data and File Processing
+### APIs, Automation, and Integrations
 
-- CSV reading, filtering and exporting with Pandas
-- DataFrame and Series operations
-- Working with JSON using `json.load()` and `json.dump()`
-- Building datasets and saving processed results
-- Managing application data with relative file paths
+| Project | Description | Topics |
+|:--|:--|:--|
+| [Stock News Monitor](stock-News-Monitoring-Project/) | Monitors stock prices and emails related news | Alpha Vantage, NewsAPI, SMTP |
+| [Birthday Wisher](Auto-bd-wisher/) | Sends a birthday email using CSV records and letter templates | Pandas, CSV, datetime, SMTP |
+| [Weather Alert](sms-sender/) | Checks forecast conditions and sends an email alert | OpenWeather API, SMTP |
+| [Habit Tracker](Habit-tracker/) | Creates, updates, and deletes habit records with Pixela | REST APIs, HTTP methods |
+| [Workout Tracker](work-Tracking/) | Sends exercise information to a Google Sheet | Sheety, REST APIs, environment variables |
+| [Gym Exercise Tracker](gym_automatic_exercise_counter/) | Sends exercise-tracking data to an external service | APIs, environment variables |
+| [Flight Deal Finder](flight_deal_finder/) | Searches for flight deals and notifies subscribers | APIs, Google Sheets, email |
+| [ISS Overhead Notifier](Solution+-+issoverhead-end/) | Checks ISS visibility conditions and sends a notification | APIs, datetime, SMTP |
+| [Sunrise and Sunset API](day-33/) | Retrieves and processes sunrise and sunset data | Requests, JSON, datetime |
+| [Internet Speed Complaint Bot](internet-speed-complaint-bot/) | Practices checking internet speed and automating a complaint workflow | Browser automation, automation |
 
-### Desktop and GUI Development
+## Skills and Technologies
 
-- Tkinter widgets and layout managers
-- Turtle graphics
-- Canvas-based interfaces
-- Event-driven programming
-- Input validation and native dialogs
-- Reusable UI components
+### Python Development
 
-### APIs and Integrations
+- Functions, control flow, collections, and comprehensions
+- Object-oriented programming and reusable modules
+- File handling, JSON, CSV, and exception handling
+- Type hints, date/time processing, and input validation
 
-- REST API requests with `requests`
-- API query parameters and response status codes
-- HTTP GET and POST operations
-- API authentication concepts
-- Alpha Vantage and NewsAPI integrations
-- OpenWeather and Open Trivia API integrations
-- SMTP email delivery
+### Data Analysis
 
-### Automation and Operations
+- Pandas Series and DataFrames
+- Reading, filtering, transforming, and exporting CSV data
+- Working with real-world datasets and summary statistics
 
-- Scheduled scripts and repeated monitoring
-- Environment variable configuration
-- GitHub Actions concepts
-- PythonAnywhere deployment concepts
-- Secure handling of API keys and app passwords
+### Web Scraping and Automation
 
----
+- Parsing HTML with Beautiful Soup
+- Selecting page elements and extracting content
+- Using Python's `html.parser` and the `lxml` parser
+- Browser automation and page interaction with Selenium
+- Choosing public APIs where available and respecting website policies
+
+### APIs and Applications
+
+- Making HTTP requests and handling JSON responses
+- REST API methods, parameters, and authentication concepts
+- Tkinter and Turtle desktop applications
+- SMTP email notifications and third-party integrations
+- Loading secrets and configuration from environment variables
 
 ## Getting Started
 
-### Prerequisites
+### Requirements
 
 - Python 3.9 or later
 - `pip`
-- Tkinter support for GUI applications
-- Internet access for projects that use external APIs
+- Tkinter support for GUI projects
+- Internet access for projects that call external APIs
 
-### Installation
+Each folder is an independent learning project. Dependencies vary, so check for a project-specific `requirements.txt` before installing packages.
+
+### Clone the repository
 
 ```bash
 git clone https://github.com/zestymec/pandas-python-csv.git
 cd pandas-python-csv
+```
 
-python3 -m venv .venv
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# macOS or Linux
 source .venv/bin/activate
+```
 
-python -m pip install --upgrade pip
+Install dependencies required by the project you want to run. For example:
+
+```bash
 python -m pip install pandas requests python-dotenv
 ```
 
-On Linux, Tkinter may need to be installed through your system package manager:
+For the web-scraping and browser-automation examples:
 
 ```bash
-sudo apt install python3-tk
+python -m pip install beautifulsoup4 lxml selenium
 ```
 
----
+Selenium projects also require a compatible browser setup.
 
-## Run the Applications
-
-```bash
-# Password Manager
-python password-manager/main.py
-
-# U.S. States Game
-python us_states_game/main.py
-
-# NATO Alphabet
-python NATO_Alphabet_project/main.py
-
-# Pomodoro Timer
-python pomodoro_app/main.py
-
-# Trivia Quiz
-python quizzler-app/main.py
-
-# Miles to Kilometers
-python day_27/miles_to_km_converter.py
-```
-
-Projects containing API or email integrations may require their own environment variables and dependencies.
-
-For example:
+Some projects provide their own dependency list:
 
 ```bash
 python -m pip install -r stock-News-Monitoring-Project/requirements.txt
 python -m pip install -r Auto-bd-wisher/requirements.txt
 ```
 
----
-
-## Environment Configuration
-
-Never commit real API keys, passwords or personal credentials.
-
-Create a `.env` file based on the provided examples. For example:
+On Debian/Ubuntu Linux, Tkinter may need to be installed separately:
 
 ```bash
-cp stock-News-Monitoring-Project/.env.example \
-   stock-News-Monitoring-Project/.env
+sudo apt install python3-tk
 ```
 
-The stock news project uses:
+### Run a project
 
-```env
-ALPHA_VANTAGE_API_KEY=your_alpha_vantage_key
-NEWS_API_KEY=your_news_api_key
-MAIL_SENDER=your_email_address
-MAIL_PASSWORD=your_app_password
-MAIL_RECIPIENT=your_recipient_email
+Run commands from the repository root. Examples:
+
+```bash
+python password-manager/main.py
+python us_states_game/main.py
+python quizzler-app/main.py
+python bs4-start/main.py
+python scraping-100-mvies/main.py
+python selenium_webdriver/main.py
+python Automated-Amazon/main.py
 ```
 
-Additional projects may use `API_KEY`, `MAIL_SENDER`, `MAIL_PASSWORD` or `MAIL_RECIPIENT`. Review each project entry before running it.
+API, email, and browser-automation projects may need additional packages, credentials, or local configuration. Read the relevant source and `.env.example` before running them.
 
----
+## Configuration and Security
+
+- Never put real API keys, passwords, or personal credentials in source code or commit them to Git.
+- Where a project provides `.env.example`, copy it to a local `.env` file and fill in your own values. Keep `.env` private.
+- The password manager is an educational example. Its local JSON storage is **not encrypted** and is not suitable for real credentials.
+- Use API keys and email app passwords only in local configuration; do not share screenshots or logs containing secrets.
+- Web scraping is subject to the target website's terms and applicable laws. Prefer an official public API, respect the site owner's rules and rate limits, and do not bypass access controls.
+- External APIs may require accounts and can have rate limits or change without notice.
+
+## Learning Progress
+
+This repository follows my Python-focused learning path. I already have full-stack development experience, so I skip introductory web-development material when it does not add to my Python goals.
+
+| Course section | Status | Focus |
+|:--|:--|:--|
+| Days 41–44 | Completed | Python projects and automation |
+| Day 45 | Completed | Web scraping with Beautiful Soup |
+| Day 46 | Skipped | Introductory material I already know |
+| Day 47 | Current project | Automated Amazon price tracker |
+
+### Day 45: Beautiful Soup and web scraping
+
+- Parsed HTML and created a Beautiful Soup object.
+- Practised `html.parser` and `lxml`.
+- Selected specific elements from a page.
+- Scraped a live website and collected a top-100 movie list.
+- Completed course lessons 331–336.
+- Reviewed scraping ethics: prefer public APIs, respect website owners, and follow site policies.
+
+### Earlier project work
+
+- **Habit Tracker:** practised Pixela requests and HTTP `GET`, `POST`, `PUT`, and `DELETE`.
+- **Workout Tracker:** sent exercise data to Google Sheets using an API and environment variables.
+- **Flight Deal Finder:** searched for flight prices and sent deal notifications to subscribers.
 
 ## Repository Structure
 
 ```text
 pandas-python-csv/
-├── password-manager/                 # Tkinter credential manager
-├── us_states_game/                   # Turtle map guessing game
-├── NATO_Alphabet_project/            # NATO phonetic alphabet converter
-├── pomodoro_app/                     # Pomodoro timer
-├── quizzler-app/                     # API-powered trivia GUI
-├── kanye-quotes-end/                 # Random quote API application
+├── Automated-Amazon/                 # Amazon price tracker
+├── Auto-bd-wisher/                   # Birthday email automation
+├── bs4-start/                        # Beautiful Soup and HTML parsing
+├── flight_deal_finder/               # Flight price search and alerts
+├── main_foolder/                     # Pandas datasets and practice
+├── password-manager/                 # Tkinter and JSON application
+├── scraping-100-mvies/               # Movie-list web scraper
+├── selenium_webdriver/               # Selenium browser automation
 ├── stock-News-Monitoring-Project/    # Stock and news email alerts
-├── Auto-bd-wisher/                   # Automated birthday emails
-├── Habit-tracker/                    # Pixela HTTP API practice
-├── sms-sender/                       # Weather email alerts
-├── capstone_projet/                  # Japanese flash-card application
-├── Solution+-+issoverhead-end/       # ISS notification automation
-├── day_26/                           # Comprehensions and Pandas practice
-├── day_27/                           # Tkinter widgets and GUI practice
-├── day_30/                           # Exceptions and file handling practice
-├── day-33/                           # Sunrise/sunset API practice
-├── main_foolder/                     # Pandas datasets and examples
+├── us_states_game/                   # Turtle map quiz
+├── work-Tracking/                    # Workout tracking API project
 └── readme.md
 ```
 
----
+The repository also contains smaller Python exercises, Tkinter apps, API integrations, and automation examples. Folder names are kept as they currently exist in the learning repository.
 
-## Security Notes
+## About Me
 
-- API keys and email passwords must be loaded from environment variables or local secret configuration.
-- The password manager stores credentials locally in `password-manager/data.json` and is an educational project, not a replacement for a professional password vault.
-- `data.json` does not encrypt stored credentials. Do not commit real usernames or passwords.
-- A Gmail or Google Workspace account may require an app password instead of a normal account password.
-- External API rate limits and service availability can affect project behavior.
-
----
-
-## Learning Outcomes
-
-This portfolio demonstrates progression across:
-
-1. Python syntax and core programming concepts
-2. Data analysis and CSV processing with Pandas
-3. Tkinter and Turtle desktop application development
-4. JSON persistence and exception handling
-5. REST API consumption and authentication
-6. SMTP email automation
-7. Environment variable management
-8. Scheduled and cloud-based script execution
-
----
-
-## Future Improvements
-
-- Add automated tests for core application logic
-- Introduce a root-level dependency manifest
-- Replace absolute image paths with project-relative paths
-- Add encrypted storage to the password manager
-- Improve API error handling and retry logic
-- Add CI workflows for syntax and dependency checks
-- Standardize project naming and folder structure
-- Separate course exercises from production-style examples
-
----
-
-## Author
-
-**Umer Aziz**
-
-Python learner and developer building practical projects in data analysis, desktop applications, API integration and automation.
+**Umer Aziz** · Full-stack developer learning and building with Python.
 
 - GitHub: [@zestymec](https://github.com/zestymec)
+- Repository: [pandas-python-csv](https://github.com/zestymec/pandas-python-csv)
 
 ---
 
 <div align="center">
 
-⭐ If this repository helped you learn Python, consider giving it a star.
+⭐ If you find these Python projects useful, consider giving the repository a star.
 
 </div>
-
-
-## Learning Log
-
-### Habit Tracker and Pixela
-
-- Completed the Pixela habit tracker project.
-- Used `strftime()` for date formatting.
-- Learned how to create, update and delete habit pixels.
-- Practised authenticated HTTP `GET`, `POST`, `PUT` and `DELETE` requests.
-
-### Workout Tracking with Google Sheets
-
-- Completed the Day 38 workout tracking challenge.
-- Used the 100 Days of Python API to interpret plain-text exercise input.
-- Configured a Google Sheet through Sheety.
-- Saved workout data to the sheet with Sheety API requests.
-- Added bearer-token authentication to restrict sheet access.
-- Loaded credentials and API keys through environment variables.
-
-### Flight Deal Finder Capstone
-
-- Built a flight deal finder for the Day 39-40 capstone project.
-- Registered and configured SerpAPI for Google Flights searches.
-- Used `requests_cache` to reduce duplicate API searches during development.
-- Read destination airports and target prices from the `prices` worksheet.
-- Read subscriber email addresses from the `users` worksheet.
-- Used `python-dotenv` to keep API keys and email credentials outside source code.
-- Checks flights from Lahore to configured destinations for the next 180 days.
-- Sends a low-price email alert to every valid subscriber address.
-- Google Form for new subscribers: [Flight Club registration form](https://docs.google.com/forms/d/e/1FAIpQLSda38riEvmnZEDTdKqs0RYU948yemppLMbYHiKcUm17TvRcUg/viewform)
-
-
-
-going to skip some just see the which i dont now 
-i will skip because they are very easy to me in them there is what is html but i am fullstack dev already i just here to kearn about .py 
-like following me se usoe nazar mar ra bs bakia ta hay !!!
-41 day done 
-42 day done
-43 day done 
-44 day done 
-day 45 web screaping (beautiful soup )
-331 done 
-parsing html site and making soup 
-beautifulsoup usage
-html.parser and lxml 
-332 video done
-finding and selecting particular element 
-
-333 video done
-scraping a live website 
-334 video done 
-ethics of web screaping legal or illegal and law
-public api first 
-respect the web owner
-335 done 
-scraping data dor top 100 movies
-336 done 
-day 45 done 
-day 46 skipped its too basic for me
-day 47 automated amazon price tracker project 
-done amazone live price tracker and mail sender created
-day 48 selenium automation with python 
- selenium python selenium webdriver browser and game playing bot
-video 350 selenium web driver intro of automation
-351 video done learned quit and close 
-352 video use selenium to find element on website and x-path  352 video done 
-353 video done python.org event finder using selenium 
-354 video done interact wuth site created and articles prined
-355 video ineraction with elements inputs etc and auto clicking  automatic filling forms
-356 video done automatic cookie clicker project and 357 also done 
-
-day 48 finished 
-
-day 49 automating you exercise routine at gym 
-
-day 50 a auto tinder swipping app
-
-
-day 51 internet spped x complaint bot 
-374 video
-
-
-
