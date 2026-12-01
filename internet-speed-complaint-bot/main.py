@@ -1,5 +1,4 @@
 import os
-import time
 from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -37,26 +36,30 @@ class InternetSpeedTwitterBot:
 
         go_button = self.wait.until(
             EC.element_to_be_clickable(
-                (By.CSS_SELECTOR, ".start-button a, a[aria-label*='start speed test'], .js-start-test")
+                (By.CSS_SELECTOR, "button[aria-label*='start speed test']")
             )
         )
         self.driver.execute_script("arguments[0].click();", go_button)
 
-        print("Testing internet speed... please wait 50 seconds.")
-        time.sleep(50)
-
-        down_text = self.wait.until(
-            EC.presence_of_element_located((By.CSS_SELECTOR, ".download-speed"))
-        ).text
-        up_text = self.wait.until(
-            EC.presence_of_element_located((By.CSS_SELECTOR, ".upload-speed"))
-        ).text
-
-        self.down = float(down_text)
-        self.up = float(up_text)
+        print("Testing internet speed... this usually takes about a minute.")
+        WebDriverWait(self.driver, 90).until(EC.url_contains("/result/"))
+        self.down, self.up = WebDriverWait(self.driver, 20).until(self._read_speeds)
 
         print(f"Download Speed: {self.down} Mbps")
         print(f"Upload Speed: {self.up} Mbps")
+
+    @staticmethod
+    def _read_speeds(driver):
+        values = []
+        for element in driver.find_elements(By.CSS_SELECTOR, "h3.font-mono"):
+            text = element.text.strip()
+            try:
+                values.append(float(text))
+            except ValueError:
+                continue
+        if len(values) >= 2:
+            return values[0], values[1]
+        return False
 
     def tweet_at_provider(self):
         # self.driver.get(Y_LOGIN_URL)
@@ -89,8 +92,8 @@ class InternetSpeedTwitterBot:
         print("Complaint posted successfully!")
 
 
-# if __name__ == "__main__":
-#     bot = InternetSpeedTwitterBot()
-#     bot.get_internet_speed()
-#     if bot.down < PROMISED_DOWN or bot.up < PROMISED_UP:
-#         bot.tweet_at_provider()
+if __name__ == "__main__":
+    bot = InternetSpeedTwitterBot()
+    bot.get_internet_speed()
+    if bot.down < PROMISED_DOWN or bot.up < PROMISED_UP:
+        bot.tweet_at_provider()
