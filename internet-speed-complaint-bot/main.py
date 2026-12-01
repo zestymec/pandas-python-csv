@@ -97,3 +97,6 @@ if __name__ == "__main__":
     bot.get_internet_speed()
     if bot.down < PROMISED_DOWN or bot.up < PROMISED_UP:
         bot.tweet_at_provider()
+
+
+        # check and twet is pandig i this project 
