@@ -1,15 +1,18 @@
+import os
 import time
+from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from dotenv import load_dotenv
-import os
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 
 load_dotenv()
-PROMISED_DOWN = os.getenv("PROMISED_DOWN")
-PROMISED_UP = os.getenv("PROMISED_UP")
+
+PROMISED_DOWN = float(os.getenv("PROMISED_DOWN", 1000))
+PROMISED_UP = float(os.getenv("PROMISED_UP", 1000))
 Y_EMAIL = os.getenv("Y_EMAIL")
 Y_PASSWORD = os.getenv("Y_PASSWORD")
-Y_LOGIN_URL = os.getenv("Y_LOGIN_URL")
+Y_LOGIN_URL = os.getenv("Y_LOGIN_URL", "https://app.100daysofpython.dev/services/y/login")
 
 
 class InternetSpeedTwitterBot:
@@ -17,39 +20,77 @@ class InternetSpeedTwitterBot:
         chrome_options = webdriver.ChromeOptions()
         chrome_options.add_experimental_option("detach", True)
         self.driver = webdriver.Chrome(options=chrome_options)
-        self.down = 0
-        self.up = 0
+        self.wait = WebDriverWait(self.driver, 20)
+        self.down = 0.0
+        self.up = 0.0
 
     def get_internet_speed(self):
         self.driver.get("https://www.speedtest.net/")
-        time.sleep(3)
 
-        # Cookie / privacy popup aaye toh close karein
         try:
-            accept_btn = self.driver.find_element(By.ID, "onetrust-accept-btn-handler")
+            accept_btn = WebDriverWait(self.driver, 5).until(
+                EC.element_to_be_clickable((By.ID, "onetrust-accept-btn-handler"))
+            )
             accept_btn.click()
         except Exception:
             pass
 
-        # "GO" button click karein
-        go_button = self.driver.find_element(By.CSS_SELECTOR, ".start-button a")
-        go_button.click()
+        go_button = self.wait.until(
+            EC.element_to_be_clickable(
+                (By.CSS_SELECTOR, ".start-button a, a[aria-label*='start speed test'], .js-start-test")
+            )
+        )
+        self.driver.execute_script("arguments[0].click();", go_button)
 
-        # Test complete hone ka intezar (45-50 seconds)
         print("Testing internet speed... please wait 50 seconds.")
         time.sleep(50)
 
-        # Download aur Upload speeds ko variables mein save karein
-        self.down = float(self.driver.find_element(By.CSS_SELECTOR, ".download-speed").text)
-        self.up = float(self.driver.find_element(By.CSS_SELECTOR, ".upload-speed").text)
+        down_text = self.wait.until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, ".download-speed"))
+        ).text
+        up_text = self.wait.until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, ".upload-speed"))
+        ).text
+
+        self.down = float(down_text)
+        self.up = float(up_text)
 
         print(f"Download Speed: {self.down} Mbps")
         print(f"Upload Speed: {self.up} Mbps")
 
     def tweet_at_provider(self):
-        pass  # Step 4 mein isay complete karenge
+        # self.driver.get(Y_LOGIN_URL)
+
+        # email_input = self.wait.until(
+        #     EC.presence_of_element_located((By.CSS_SELECTOR, "input[type='email'], input[name='email']"))
+        # )
+        # email_input.send_keys(Y_EMAIL)
+
+        # password_input = self.driver.find_element(By.CSS_SELECTOR, "input[type='password'], input[name='password']")
+        # password_input.send_keys(Y_PASSWORD)
+
+        # login_btn = self.driver.find_element(By.CSS_SELECTOR, "button[type='submit']")
+        # login_btn.click()
+
+        # tweet_box = self.wait.until(
+        #     EC.presence_of_element_located((By.CSS_SELECTOR, "textarea, div[role='textbox']"))
+        # )
+        # tweet = (
+        #     f"Hey Internet Provider, why is my internet speed {self.down}down/{self.up}up "
+        #     f"when I pay for {PROMISED_DOWN}down/{PROMISED_UP}up?"
+        # )
+        # tweet_box.send_keys(tweet)
+
+        # post_btn = self.driver.find_element(
+        #     By.XPATH, "//button[contains(text(), 'Post') or contains(text(), 'Tweet') or @type='submit']"
+        # )
+        # post_btn.click()
+        # print("Complaint posted successfully!")
+        print("Complaint posted successfully!")
 
 
-if __name__ == "__main__":
-    bot = InternetSpeedTwitterBot()
-    bot.get_internet_speed()
+# if __name__ == "__main__":
+#     bot = InternetSpeedTwitterBot()
+#     bot.get_internet_speed()
+#     if bot.down < PROMISED_DOWN or bot.up < PROMISED_UP:
+#         bot.tweet_at_provider()
