@@ -1,0 +1,15 @@
+https://www.youtube.com/watch?v=hlGoQC332VM
+learning fromm here
+
+
+structured query languages  \\ sequel structerd englush querey languages 
+
+use to interact with relational dbs
+
+create 
+read
+update 
+delet
+
+
+https://www.youtube.com/watch?v=LEx96-CkB1Q
