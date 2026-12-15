@@ -72,3 +72,75 @@ VALUES
 (106, "farah", 82, "B", "Delhi");
 
 SELECT * FROM student;
+
+
+
+CREATE DATABASE college;
+USE college;
+
+CREATE TABLE student (
+  rollno INT PRIMARY KEY,
+  name VARCHAR(50),
+  marks INT NOT NULL,
+  grade VARCHAR(1),
+  city VARCHAR(20)
+);
+
+INSERT INTO student
+(rollno, name, marks, grade, city)
+VALUES
+(101, "anil", 78, "C", "Pune"),
+(102, "bhumika", 93, "A", "Mumbai"),
+(103, "chetan", 85, "B", "Mumbai"),
+(104, "dhruv", 96, "A", "Delhi"),
+(105, "emanuel", 12, "F", "Delhi"),
+(106, "farah", 82, "B", "Delhi");
+
+SELECT * FROM student;
+
+select rollno , name from student s 
+
+select * from student ORDER by marks DESC LIMIT 3;
+
+
+select MAX(marks) from student s 
+
+
+select city , count(rollno) from student group by city;
+
+select city , avg(marks) from student group by city ORDER by avg(marks) ASC;
+
+
+
+
+question 3 practice
+
+create database college;
+
+USE college;
+
+CREATE TABLE IF NOT EXISTS payment (
+  customer_id INT PRIMARY KEY,
+  customer VARCHAR(50),
+  mode VARCHAR(30),
+  city VARCHAR(30)
+);
+
+INSERT INTO payment (customer_id, customer, mode, city) VALUES
+(101, "Olivia Barrett", "Netbanking", "Portland"),
+(102, "Ethan Sinclair", "Credit Card", "Miami"),
+(103, "Maya Hernandez", "Credit Card", "Seattle"),
+(104, "Liam Donovan", "Netbanking", "Denver"),
+(105, "Sophia Nguyen", "Credit Card", "New Orleans"),
+(106, "Caleb Foster", "Debit Card", "Minneapolis"),
+(107, "Ava Patel", "Debit Card", "Phoenix"),
+(108, "Lucas Carter", "Netbanking", "Boston"),
+(109, "Isabella Martinez", "Netbanking", "Nashville"),
+(110, "Jackson Brooks", "Credit Card", "Boston");
+
+SELECT mode, COUNT(*) AS total_transactions
+FROM payment
+GROUP BY mode;
+
+1;43
+

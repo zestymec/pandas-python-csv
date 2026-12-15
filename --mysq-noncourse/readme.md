@@ -18,3 +18,10 @@ https://www.youtube.com/watch?v=LEx96-CkB1Q
 
 learnend constaraints datatypes ands sql commands 
 
+select in detail
+
+where clause and simple clauses like not limit extra ..
+
+aggregate functions
+
+1; 29 ;29
