@@ -13,3 +13,8 @@ delet
 
 
 https://www.youtube.com/watch?v=LEx96-CkB1Q
+
+
+
+learnend constaraints datatypes ands sql commands 
+
