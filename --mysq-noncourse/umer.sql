@@ -144,3 +144,52 @@ GROUP BY mode;
 
 1;43
 
+more
+
+CREATE DATABASE college;
+use college;
+
+CREATE TABLE student (
+  rollno INT PRIMARY KEY,
+  name VARCHAR(50),
+  marks INT NOT NULL,
+  grade VARCHAR(1),
+  city VARCHAR(20)
+);
+
+INSERT INTO student
+(rollno, name, marks, grade, city)
+VALUES
+(101, "anil", 78, "C", "Pune"),
+(102, "bhumika", 93, "A", "Mumbai"),
+(103, "chetan", 85, "B", "Mumbai"),
+(104, "dhruv", 96, "A", "Delhi"),
+(105, "emanuel", 12, "F", "Delhi"),
+(106, "farah", 82, "B", "Delhi");
+
+SELECT * from student;
+
+alter table student
+add COLUMN age int not null default 19;
+
+alter table student
+modify age varchar(2);
+
+alter table student
+change age stu_age int;
+
+alter table student
+drop column stu_age;
+
+alter table student
+RENAME to stud;
+
+
+
+
+
+
+
+
+
+

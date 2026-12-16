@@ -25,3 +25,8 @@ where clause and simple clauses like not limit extra ..
 aggregate functions
 
 1; 29 ;29
+
+order of clauses
+
+foriegin keys 
+
