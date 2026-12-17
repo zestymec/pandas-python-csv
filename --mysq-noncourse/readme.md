@@ -87,3 +87,6 @@ WHERE marks < 80;
 
 
 228
+
+
+inner join ....
