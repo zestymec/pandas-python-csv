@@ -90,3 +90,9 @@ WHERE marks < 80;
 
 
 inner join ....
+
+
+aliases
+
+
+249

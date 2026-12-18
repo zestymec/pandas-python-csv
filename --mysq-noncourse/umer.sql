@@ -186,6 +186,103 @@ RENAME to stud;
 
 
 
+new joind extra 
+
+DROP TABLE IF EXISTS student;
+DROP TABLE IF EXISTS course;
+
+CREATE TABLE student (
+  id INT PRIMARY KEY,
+  name VARCHAR(50)
+);
+
+INSERT INTO student (id, name)
+VALUES
+(101, "adam"),
+(102, "bob"),
+(103, "casey");
+
+CREATE TABLE course (
+  id INT PRIMARY KEY,
+  course VARCHAR(50)
+);
+
+INSERT INTO course (id, course)
+VALUES
+(102, "english"),
+(105, "math"),
+(103, "science"),
+(107, "computer science");
+
+SELECT * FROM student;
+SELECT * FROM course;
+
+SELECT * from student inner join course ON student.id = course.id;
+
+SELECT * from student left join course ON student.id = course.id;
+
+SELECT * from student right join course ON student.id = course.id;
+
+SELECT * from student right join course ON student.id = course.id 
+UNION
+SELECT * from student left join course ON student.id = course.id;
+
+SELECT * from 
+student left join 
+course ON 
+student.id = course.id 
+where course.id is null;
+
+SELECT * from 
+student right join 
+course ON 
+student.id = course.id 
+where student.id is null;
+
+SELECT * from student right join course ON student.id = course.id 
+INTERSECT 
+SELECT * from student left join course ON student.id = course.id 
+WHERE student.id = course.id is null;
+
+SELECT s.id AS student_id, s.name, c.id AS course_id, c.course
+FROM student s
+LEFT JOIN course c ON s.id = c.id
+WHERE c.id IS NULL
+UNION
+SELECT s.id AS student_id, s.name, c.id AS course_id, c.course
+FROM student s
+RIGHT JOIN course c ON s.id = c.id
+WHERE s.id IS NULL;
+
+
+SELECT s.id
+FROM student s
+LEFT JOIN course c ON s.id = c.id
+WHERE c.id IS NULL
+UNION
+SELECT c.id
+FROM student s
+RIGHT JOIN course c ON s.id = c.id
+WHERE s.id IS NULL;
+
+
+CREATE TABLE employee (
+  id INT PRIMARY KEY,
+  name VARCHAR(50),
+  manager_id INT
+);
+
+INSERT INTO employee (id, name, manager_id)
+VALUES
+(101, "adam", 103),
+(102, "bob", 104),
+(103, "casey", NULL),
+(104, "donald", 103);
+
+SELECT * FROM employee;
+
+
+
 
 
 
