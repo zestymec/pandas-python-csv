@@ -281,9 +281,12 @@ VALUES
 
 SELECT * FROM employee;
 
+select a.name as manager_name , b.name from employee as a
+join employee as b 
+on a.id = b.manager_id;
 
 
-
+253
 
 
 
