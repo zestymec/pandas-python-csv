@@ -288,6 +288,167 @@ on a.id = b.manager_id;
 
 253
 
+DROP TABLE IF EXISTS student;
+DROP TABLE IF EXISTS course;
+
+CREATE TABLE student (
+  id INT PRIMARY KEY,
+  name VARCHAR(50)
+);
+
+INSERT INTO student (id, name)
+VALUES
+(101, "adam"),
+(102, "bob"),
+(103, "casey");
+
+CREATE TABLE course (
+  id INT PRIMARY KEY,
+  course VARCHAR(50)
+);
+
+INSERT INTO course (id, course)
+VALUES
+(102, "english"),
+(105, "math"),
+(103, "science"),
+(107, "computer science");
+
+SELECT * FROM student;
+SELECT * FROM course;
+
+SELECT * from student inner join course ON student.id = course.id;
+
+SELECT * from student left join course ON student.id = course.id;
+
+SELECT * from student right join course ON student.id = course.id;
+
+SELECT * from student right join course ON student.id = course.id 
+UNION
+SELECT * from student left join course ON student.id = course.id;
+
+SELECT * from 
+student left join 
+course ON 
+student.id = course.id 
+where course.id is null;
+
+SELECT * from 
+student right join 
+course ON 
+student.id = course.id 
+where student.id is null;
+
+SELECT * from student right join course ON student.id = course.id 
+INTERSECT 
+SELECT * from student left join course ON student.id = course.id 
+WHERE student.id = course.id is null;
+
+SELECT s.id AS student_id, s.name, c.id AS course_id, c.course
+FROM student s
+LEFT JOIN course c ON s.id = c.id
+WHERE c.id IS NULL
+UNION
+SELECT s.id AS student_id, s.name, c.id AS course_id, c.course
+FROM student s
+RIGHT JOIN course c ON s.id = c.id
+WHERE s.id IS NULL;
+
+
+SELECT s.id
+FROM student s
+LEFT JOIN course c ON s.id = c.id
+WHERE c.id IS NULL
+UNION
+SELECT c.id
+FROM student s
+RIGHT JOIN course c ON s.id = c.id
+WHERE s.id IS NULL;
+
+
+CREATE TABLE employee (
+  id INT PRIMARY KEY,
+  name VARCHAR(50),
+  manager_id INT
+);
+
+INSERT INTO employee (id, name, manager_id)
+VALUES
+(101, "adam", 103),
+(102, "bob", 104),
+(103, "casey", NULL),
+(104, "donald", 103);
+
+SELECT * FROM employee;
+
+select a.name as manager_name , b.name from employee as a
+join employee as b 
+on a.id = b.manager_id;
+
+
+
+
+SELECT * from student;
+
+ALTER TABLE student
+ADD COLUMN marks INT;
+
+INSERT INTO student (id, name, marks)
+VALUES
+(104, "david", 84),
+(105, "emma", 67),
+(106, "farhan", 91),
+(107, "zara", 53);
+
+UPDATE student
+SET marks = FLOOR(40 + RAND() * 61);
+
+SELECT name, marks
+FROM student
+WHERE marks > (SELECT AVG(marks) FROM student);  dynamic sql query 
+
+
+SELECT name, marks
+FROM student
+WHERE marks > 40;
+
+SELECT name, marks
+FROM student
+WHERE marks % 2 = 0;
+
+
+
+
+
+CREATE TABLE goodstudent (
+  rollno INT PRIMARY KEY,
+  name VARCHAR(50),
+  marks INT NOT NULL,
+  city VARCHAR(20)
+);
+
+INSERT INTO goodstudent (rollno, name, marks, city)
+VALUES
+(101, "anil", 78, "Pune"),
+(102, "bhumika", 93, "Mumbai"),
+(103, "chetan", 85, "Mumbai"),
+(104, "dhruv", 96, "Delhi"),
+(105, "emanuel", 92, "Delhi"),
+(106, "farah", 82, "Delhi");
+
+SELECT MAX(marks) AS max_delhi_marks
+FROM (
+  SELECT marks
+  FROM goodstudent
+  WHERE city = "Delhi"
+) AS delhi_students;
+
+
+
+ learnend view and. extra 
+
+
+
 
 
 
