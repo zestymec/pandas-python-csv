@@ -1,0 +1,64 @@
+name: CI - ci-cd-pipeline
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '--ci-cd-pipeline/**'
+      - '.github/workflows/ci-cd-pipeline.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '--ci-cd-pipeline/**'
+      - '.github/workflows/ci-cd-pipeline.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-cd-pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: --ci-cd-pipeline
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            python -m pip install -r requirements.txt
+          fi
+          python -m pip install flake8 pytest
+      - name: Lint
+        shell: bash
+        run: |
+          set -euo pipefail
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+      - name: Test
+        shell: bash
+        run: |
+          set -euo pipefail
+          pytest tests/test-operations.py
+
+# Deployment is not configured until a deployment target and authentication
+# strategy are defined. Any future deploy job should be separate from PR CI,
+# gated to a manual run or release tag, and use a protected GitHub environment
+# with OIDC rather than stored cloud credentials.
