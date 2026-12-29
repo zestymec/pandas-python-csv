@@ -1,5 +1,6 @@
 from tkinter import *
 import math
+from pathlib import Path
 
 PINK = "#e2979c"
 RED = "#e7305b"
@@ -66,7 +67,7 @@ my_label.grid(row=1, column=2)
 
 canvas = Canvas(width=200, height=224, bg=YELLOW, highlightthickness=0)
 tomato_img = PhotoImage(
-    file="/Users/apple/umeraziz/pandas-python-csv/pomodoro_app/tomato.png"
+    file=Path(__file__).resolve().parent / "tomato.png"
 )
 canvas.create_image(100, 112, image=tomato_img)
 timer_text = canvas.create_text(

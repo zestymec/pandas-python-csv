@@ -10,6 +10,13 @@ from selenium.common.exceptions import (
     ElementClickInterceptedException,
 )
 
+USER_EMAIL = os.getenv("GYM_USER_EMAIL")
+USER_PASSWORD = os.getenv("GYM_USER_PASSWORD")
+if not USER_EMAIL or not USER_PASSWORD:
+    raise RuntimeError(
+        "Set GYM_USER_EMAIL and GYM_USER_PASSWORD before running gym-exercise-tracker."
+    )
+
 chrome_options = webdriver.ChromeOptions()
 chrome_options.add_experimental_option("detach", True)
 
@@ -25,9 +32,6 @@ wait = WebDriverWait(driver, 10)
 GYM_URL = "https://appbrewery.github.io/gym/"
 print(f"Step 1: Navigating to {GYM_URL}...")
 driver.get(GYM_URL)
-
-USER_EMAIL = os.getenv("GYM_USER_EMAIL", "student@appbrewery.com")
-USER_PASSWORD = os.getenv("GYM_USER_PASSWORD", "Password123!")
 
 print("Step 2: Attempting automated login...")
 try:

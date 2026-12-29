@@ -1,4 +1,6 @@
 from tkinter import *
+from pathlib import Path
+
 from quiz_brain import QuizBrain
 
 THEME_COLOR = "#375362"
@@ -26,11 +28,11 @@ class QuizInterface:
         )
         self.canvas.grid(row=1, column=0, columnspan=2, pady=50)
 
-        true_image = PhotoImage(file="/Users/apple/umeraziz/pandas-python-csv/quizzler-app/images/true.png")
+        true_image = PhotoImage(file=Path(__file__).resolve().parent / "images" / "true.png")
         self.true_button = Button(image=true_image, highlightthickness=0, command=self.true_pressed)
         self.true_button.grid(row=2, column=0)
 
-        false_image = PhotoImage(file="/Users/apple/umeraziz/pandas-python-csv/quizzler-app/images/false.png")
+        false_image = PhotoImage(file=Path(__file__).resolve().parent / "images" / "false.png")
         self.false_button = Button(image=false_image, highlightthickness=0, command=self.false_pressed)
         self.false_button.grid(row=2, column=1)
 

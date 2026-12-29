@@ -1,6 +1,8 @@
 from bs4 import BeautifulSoup
-import lxml
-with open("/Users/apple/umeraziz/pandas-python-csv/bs4-start/website.html", "r") as file:
+from pathlib import Path
+
+website_path = Path(__file__).resolve().parent / "website.html"
+with website_path.open("r", encoding="utf-8") as file:
     content = file.read()
     # print(content)
 

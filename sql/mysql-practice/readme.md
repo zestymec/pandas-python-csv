@@ -18,7 +18,7 @@ A hands-on collection of runnable MySQL scripts covering database setup, table a
 ## Repository Structure
 
 ```text
---mysq-noncourse/
+mysql-practice/
 ├── README.md
 ├── main.py
 ├── docs/
@@ -61,7 +61,7 @@ A hands-on collection of runnable MySQL scripts covering database setup, table a
 
 ## Quickstart
 
-Run scripts directly with the `mysql` CLI from inside `--mysq-noncourse/`.
+Run scripts directly with the `mysql` CLI from inside `sql/mysql-practice/`.
 
 ### 1. DDL Lifecycle & Aggregations
 

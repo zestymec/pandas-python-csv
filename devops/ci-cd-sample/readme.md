@@ -8,19 +8,19 @@ The pipeline is being structured after reviewing a GitHub Actions walkthrough co
 
 ## Repository & Workflow Layout
 
-GitHub Actions discovers repository workflows from the root `.github/workflows/` directory. The `--ci-cd-pipeline/` directory holds this project's source, tests, and documentation; a workflow stored only in its nested `.github/workflows/` directory is not discovered by GitHub Actions.
+GitHub Actions discovers repository workflows from the root `.github/workflows/` directory. The `devops/ci-cd-sample/` directory holds this project's source, tests, and documentation; a workflow stored only in its nested `.github/workflows/` directory is not discovered by GitHub Actions.
 
 - `.github/workflows/ci-cd-pipeline.yml` is the active repository workflow, named `CI - ci-cd-pipeline`.
-- `--ci-cd-pipeline/.github/workflows/unitttest.yml` is a nested workflow file and is not discovered from that location.
-- `--ci-cd-pipeline/src/math_operations.py` contains the arithmetic helpers.
-- `--ci-cd-pipeline/tests/test-operations.py` contains their unit tests.
-- `--ci-cd-pipeline/readme.md` documents this scoped setup.
+- `devops/ci-cd-sample/.github/workflows/unitttest.yml` is a nested workflow file and is not discovered from that location.
+- `devops/ci-cd-sample/src/math_operations.py` contains the arithmetic helpers.
+- `devops/ci-cd-sample/tests/test_operations.py` contains their unit tests.
+- `devops/ci-cd-sample/readme.md` documents this scoped setup.
 
 ## Trigger & Testing Scope
 
-The `CI - ci-cd-pipeline` workflow runs on pushes and pull requests targeting `main` when changes match `--ci-cd-pipeline/**` or `.github/workflows/ci-cd-pipeline.yml`. It can also be started manually with `workflow_dispatch`.
+The `CI - ci-cd-pipeline` workflow runs on pushes and pull requests targeting `main` when changes match `devops/ci-cd-sample/**` or `.github/workflows/ci-cd-pipeline.yml`. It can also be started manually with `workflow_dispatch`.
 
-The job runs on Python 3.10 and installs `pytest` and `flake8`, plus dependencies from an optional requirements file when present. It runs Flake8 checks and the tests in `tests/test-operations.py`. Add CSV-specific unit tests here when CSV processing is introduced.
+The job runs on Python 3.10 and installs `pytest` and `flake8`, plus dependencies from an optional requirements file when present. It runs Flake8 checks and the tests in `tests/test_operations.py`. Add CSV-specific unit tests here when CSV processing is introduced.
 
 ## Runners & Deployment Readiness
 
@@ -38,10 +38,10 @@ Keep any future deploy or release job separate from pull-request CI. Before enab
 
 ## Local Commands
 
-Run these commands from `--ci-cd-pipeline/` with Python available:
+Run these commands from `devops/ci-cd-sample/` with Python available:
 
 ```bash
 python -m pip install flake8 pytest
 python -m flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-python -m pytest tests/test-operations.py
+python -m pytest tests/test_operations.py
 ```

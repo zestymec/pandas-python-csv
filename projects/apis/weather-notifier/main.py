@@ -10,7 +10,9 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 
 api_key = os.getenv("API_KEY")
 if not api_key:
-    raise RuntimeError("Set API_KEY in day-35/.env")
+    raise RuntimeError(
+        "Set API_KEY in projects/apis/weather-notifier/.env"
+    )
 
 params = {
     "lat": 31.52,

@@ -21,8 +21,8 @@ env/
 .env
 .env.*
 !.env.example
-password-manager/data.txt
-password-manager/data.json
+projects/desktop-apps/password-manager/data.txt
+projects/desktop-apps/password-manager/data.json
 **/chrome_profile/
 
 # Requests cache & SQLite database files
