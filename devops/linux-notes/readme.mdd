@@ -1,12 +1,49 @@
-https://www.youtube.com/watch?v=ldgl9Bd3lLg&t=300s
+# Linux Learning Notes — Hour 1
 
+- **Course / Source:** [Linux Full Course in Hindi (2027)](https://www.youtube.com/watch?v=ldgl9Bd3lLg&t=300s)
+- **Status:** First hour done
 
-from this learning linux 
+## Environment & Setup Notes
 
+- Course mein Hostinger VPS aur VirtualBox ka option bataya gaya hai; VirtualBox aur Ubuntu files downloaded hain (backup ke liye).
+- Local practice ke liye **WSL2** pe **Ubuntu 26.04.1 LTS** (`6.18.58.1-microsoft-standard-WSL2`) setup kiya gaya.
+- Default user: `zestymec` (accessing Windows paths under `/mnt/c/...`).
 
-he said buy it from hostinger.... vps extra .....
+## What I Learned & Practiced
 
+### 1. CLI Navigation & Session Basics
+- Checked current user, directory, and listings with `whoami`, `pwd`, `ls`, and `cd`.
+- Learned the difference between `su <user>` and `su - <user>` (login shell reset + home directory), and exited sessions with `exit` / `logout`.
 
-now creating virtul machine /...
-virtul box and ubuntu doenloadedd
+### 2. Users, Groups & `sudo`
+- Understood `sudo` (running a single command with admin/`root` privileges).
+- Created `umer` with `sudo adduser umer` and granted admin access with `sudo usermod -aG sudo umer`.
+- Created the `devs` group (`sudo groupadd devs`) and users `haris` and `harry` (`sudo useradd -m`, `sudo passwd`).
+- Verified memberships and metadata using `id` and `getent group devs`.
 
+### 3. Packages & Troubleshooting
+- Refreshed repositories with `sudo apt update`.
+- Installed **Nginx** (`1.28.3-2ubuntu1.16`) after catching `ngix` / `ngnix` typos.
+- Fixed a `usermod` flag mistake (`-a` without `-G`) by using `-aG`.
+
+## Commands Reference
+
+```bash
+whoami && pwd
+sudo adduser umer
+sudo usermod -aG sudo umer
+sudo groupadd devs
+sudo useradd -m haris
+sudo passwd haris
+sudo usermod -aG devs umer
+su - umer
+id umer haris harry
+getent group devs
+sudo apt update && sudo apt install -y nginx
+```
+
+## Next Steps
+
+- Practice permissions and ownership (`ls -la`, `chmod`, `chown`).
+- Check Nginx status/version (`nginx -v`) and inspect configs/logs.
+- Optionally connect to a VPS later via `ssh root@<IP>`.
