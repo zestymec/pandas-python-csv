@@ -1,49 +1,76 @@
-# Linux Learning Notes — Hour 1
+# Ubuntu 26.04.1 LTS WSL2 DevOps Notes: Users, Groups, Permissions & Processes
 
-- **Course / Source:** [Linux Full Course in Hindi (2027)](https://www.youtube.com/watch?v=ldgl9Bd3lLg&t=300s)
-- **Status:** First hour done
+A practical Linux administration reference covering **Ubuntu 26.04.1 LTS on WSL2**, **user and group management**, **file and directory permissions (`chmod`, `chown`, `chgrp`)**, **Nginx service inspection**, and **process monitoring (`ps`, `top`, `htop`)** based on hands-on lab sessions.
 
-## Environment & Setup Notes
+- **Reference Video:** [Linux Full Course in Hindi (2027)](https://www.youtube.com/watch?v=ldgl9Bd3lLg&t=300s) (timestamped around `05:00`, progressing through groups/permissions and services/processes around `1:19:00`)
+- **Lab Status:** Hour 1 foundations completed; Groups & Permissions practiced; Services & Processes (`ps`, `top`, `htop`) active
 
-- Course mein Hostinger VPS aur VirtualBox ka option bataya gaya hai; VirtualBox aur Ubuntu files downloaded hain (backup ke liye).
-- Local practice ke liye **WSL2** pe **Ubuntu 26.04.1 LTS** (`6.18.58.1-microsoft-standard-WSL2`) setup kiya gaya.
-- Default user: `zestymec` (accessing Windows paths under `/mnt/c/...`).
+---
 
-## What I Learned & Practiced
+## Environment & Lab Architecture
 
-### 1. CLI Navigation & Session Basics
-- Checked current user, directory, and listings with `whoami`, `pwd`, `ls`, and `cd`.
-- Learned the difference between `su <user>` and `su - <user>` (login shell reset + home directory), and exited sessions with `exit` / `logout`.
+- **Host & Runtime:** Windows PowerShell 5.1 launching **WSL2** (`wsl.exe -d Ubuntu`) with **Ubuntu 26.04.1 LTS** (`6.18.58.1-microsoft-standard-WSL2`, `x86_64`).
+- **Virtualization Note:** The course mentions Hostinger VPS and VirtualBox options; VirtualBox and Ubuntu installer files are kept as backup while daily CLI labs run on WSL2.
+- **Filesystem Bridge:** Windows user paths are accessible under `/mnt/c/Users/M Umer Aziz`, while Linux home directories live under `/home/<user>` with `750` (`drwxr-x---`) privacy defaults.
+- **Users & Groups Configured:**
+  - `zestymec` (UID `1000` — initial WSL2 account, in `sudo`, `users`, `devs`)
+  - `umer` (UID `1001` — `sudo` enabled, member of `devs`)
+  - `haris` (UID `1002`, GID `1003` — member of `devs`)
+  - `harry` (UID `1003`, GID `1004` — member of `devs`)
+  - `devs` (GID `1002` — shared group containing `umer`, `haris`, `harry`)
 
-### 2. Users, Groups & `sudo`
-- Understood `sudo` (running a single command with admin/`root` privileges).
-- Created `umer` with `sudo adduser umer` and granted admin access with `sudo usermod -aG sudo umer`.
-- Created the `devs` group (`sudo groupadd devs`) and users `haris` and `harry` (`sudo useradd -m`, `sudo passwd`).
-- Verified memberships and metadata using `id` and `getent group devs`.
+---
 
-### 3. Packages & Troubleshooting
-- Refreshed repositories with `sudo apt update`.
-- Installed **Nginx** (`1.28.3-2ubuntu1.16`) after catching `ngix` / `ngnix` typos.
-- Fixed a `usermod` flag mistake (`-a` without `-G`) by using `-aG`.
+## What Was Learned & Practiced
 
-## Commands Reference
+### 1. CLI Navigation & Account Switching
+- Navigated Windows (`/mnt/c/...`) and Linux (`/`, `/home`, `/home/<user>`) paths using `pwd`, `ls`, and `cd`.
+- Used `su - <user>` for clean login-shell switches (loading environment variables and moving to `/home/<user>`), and returned with `exit` / `logout`.
+- Handled authentication retries, `sudo` timeouts, and typos (`whoai`, `ext`, `Htop`).
+
+### 2. User, Group & `sudo` Administration
+- Provisioned `umer` with `sudo adduser umer` and granted admin privileges via `sudo usermod -aG sudo umer`.
+- Created the `devs` group (`sudo groupadd devs`) and secondary accounts `haris` and `harry` (`sudo useradd -m`, `sudo passwd`).
+- Fixed a `usermod` syntax mistake (`-a` without `-G`) by using `-aG`, then verified with `id`, `groups`, `getent group`, and `getent group devs`.
+
+### 3. Ownership, Traversal & Permissions (`chmod`, `chown`, `chgrp`)
+- Created `/home/umer/devs`, transferred ownership to `harry` (`sudo chown harry devs`), and assigned group `devs` (`sudo chgrp devs devs`, after catching an invalid `de` group typo).
+- Diagnosed `Permission denied` on `/home/umer` and `/home/harry` due to `drwxr-x---` (`750`) home-directory permissions and traversal (`x`) requirements.
+- Diagnosed `chmod: changing permissions of 'devs': Operation not permitted` when `umer` attempted `chmod a-w devs` on a directory owned by `harry` (only the owner or `root`/`sudo` can change mode bits).
+
+### 4. Packages, Services & Process Monitoring
+- Refreshed APT metadata (`sudo apt update`) and installed **Nginx** (`1.28.3-2ubuntu1.16`, after correcting `ngix` / `ngnix` typos).
+- Inspected running processes with `ps`, `ps aux`, and `ps aux | grep nginx` (confirming the `nginx` master process and `www-data` workers).
+- Monitored live CPU/memory usage with `top`, then installed and ran **`htop`** (`3.4.1-5build2`) via `sudo apt update && sudo apt install -y htop`.
+
+---
+
+## Command Reference
 
 ```bash
-whoami && pwd
+# Session & identity
+whoami && pwd && ls -la
+
+# Users & groups
 sudo adduser umer
 sudo usermod -aG sudo umer
 sudo groupadd devs
-sudo useradd -m haris
-sudo passwd haris
-sudo usermod -aG devs umer
-su - umer
-id umer haris harry
-getent group devs
-sudo apt update && sudo apt install -y nginx
-```
+sudo useradd -m haris && sudo passwd haris
+sudo useradd -m harry && sudo passwd harry
+sudo usermod -aG devs umer devs
+id umer haris harry && getent group devs
 
-## Next Steps
+# Ownership & permissions lab
+mkdir -p /home/umer/devs
+sudo chown harry /home/umer/devs
+sudo chgrp devs /home/umer/devs
+ls -ld /home/umer /home/umer/devs
+sudo chmod g+x /home/umer          # only if testing group traversal into /home/umer
 
-- Practice permissions and ownership (`ls -la`, `chmod`, `chown`).
-- Check Nginx status/version (`nginx -v`) and inspect configs/logs.
-- Optionally connect to a VPS later via `ssh root@<IP>`.
+# Services & processes
+sudo apt update && sudo apt install -y nginx htop
+ps aux | grep nginx
+top
+htop
+
+122
